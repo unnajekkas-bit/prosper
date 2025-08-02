@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Prosper Overseas</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+  <div class="hero">
+    <video class="background-video" src="back.mp4" autoplay muted loop playsinline></video>
+    <div class="overlay"></div>
+
+    <div class="logo">
+      <img src="prosper.png" alt="Prosper Overseas Logo">
+    </div>
+
+    <div class="auth-buttons">
+      <img src="https://img.icons8.com/?size=100&id=DEpiwB6Uifsx&format=png&color=FFFFFF" alt="Sign In"
+        class="auth-icon" onclick="openSignIn()" title="Sign In">
+      <img src="https://img.icons8.com/?size=100&id=26211&format=png&color=FFFFFF" alt="Sign Out" class="auth-icon"
+        onclick="openSignOut()" title="Sign Out">
+      <button class="hamburger" onclick="toggleMenu()">☰</button>
+    </div>
+
+    <div id="sideMenu" class="side-menu">
+      <button class="close-btn" onclick="toggleMenu()">✕</button>
+      <ul>
+        <li><button>For Universities</button></li>
+        <li><button>Universities Visits</button></li>
+        <li><button>Online Store</button></li>
+        <li><button>Associate</button></li>
+        <li><button>Franchise</button></li>
+      </ul>
+    </div>
+
+    <div class="hero-content">
+      <h1>India’s leading overseas education company with<br>
+         55,000+ successful students and offering 100% free student
+            application processing since 2004. 
+           </h1>
+  <a href="#" class="btn">Book Appointment</a>
+
+    </div>
+
+    <a href="#extra-section" class="down-arrow">&#x25BC;</a>
+  
+  </div>
+
+  <div class="contact-icons">
+    <a href="#"><img src="https://cdn-icons-png.flaticon.com/512/724/724664.png" alt="Call"></a>
+    <a href="https://wa.me/1234567890" target="_blank">
+      <img class="whatsapp" src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp">
+    </a>
+  </div>
+
+  <!-- Create Account Modal -->
+  <div id="createAccountModal" class="modal">
+    <div class="modal-content">
+      <button class="close-btn-modal" onclick="closeCreateAccount()">&times;</button>
+      <h2>Create Account</h2>
+      <form id="createAccountForm" onsubmit="event.preventDefault(); alert('Account Created!');">
+        <input type="text" placeholder="Full Name" required>
+        <input type="email" placeholder="Email Address" required>
+        <input type="password" placeholder="Password" required>
+        <button type="submit" class="btn btn-modal">Register</button>
+      </form>
+      <p>Already have an account? <a href="#" onclick="switchToSignIn()">Sign in</a></p>
+    </div>
+  </div>
+
+  <!-- Sign In Modal -->
+  <div id="signInModal" class="modal">
+    <div class="modal-content">
+      <button class="close-btn-modal" onclick="closeSignIn()">&times;</button>
+      <h2>Sign In</h2>
+      <form id="signInForm" onsubmit="event.preventDefault(); alert('Logged In!');">
+        <input type="email" placeholder="Email Address" required>
+        <input type="password" placeholder="Password" required>
+        <button type="submit" class="btn btn-modal">Login</button>
+      </form>
+      <p>Don't have an account? <a href="#" onclick="switchToCreateAccount()">Sign up</a></p>
+    </div>
+  </div>
+
+  <script>
+    function toggleMenu() {
+      document.getElementById("sideMenu").classList.toggle("open");
+    }
+
+    function openSignIn() {
+      document.getElementById('signInModal').style.display = 'block';
+    }
+
+    function closeSignIn() {
+      document.getElementById('signInModal').style.display = 'none';
+    }
+
+    function openCreateAccount() {
+      document.getElementById('createAccountModal').style.display = 'block';
+    }
+
+    function closeCreateAccount() {
+      document.getElementById('createAccountModal').style.display = 'none';
+    }
+
+    function switchToSignIn() {
+      closeCreateAccount();
+      openSignIn();
+    }
+
+    function switchToCreateAccount() {
+      closeSignIn();
+      openCreateAccount();
+    }
+
+    function signOut() {
+      alert('Signed Out!');
+    }
+
+    window.onclick = function (event) {
+      const createModal = document.getElementById('createAccountModal');
+      const signInModal = document.getElementById('signInModal');
+      if (event.target === createModal) {
+        closeCreateAccount();
+      }
+      if (event.target === signInModal) {
+        closeSignIn();
+      }
+    }
+  </script>
+</body>
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profile Evaluation</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+    }
+
+ #profile-eva {
+  background-image: url('/back5.png');   /* Make sure the path is correct */
+  background-repeat: no-repeat;
+  background-position: center right;    /* Image aligned to the right */
+  background-size: contain;              /* Image scales within available space */
+  background-color: #ffffff;
+/* visibility:hidden; */
+  display: flex;
+  justify-content: flex-start;           /* Align form to the left */
+  align-items: center;
+  flex-wrap: wrap;
+  padding: 60px 40px;
+  min-height: 300%;
+   background-position: right 0 top 90px;
+  box-sizing: border-box;
+  position: relative;
+}
+
+
+
+    #evaluation-heading {
+      color: #333;
+      text-align: center;
+      padding: 10px;
+      position: relative;
+      font-size: 30px;
+      margin-right: 46%;
+    }
+
+    .grid-12 {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .col-span-12 {
+      grid-column: span 12;
+    }
+
+    .col-span-6 {
+      grid-column: span 6;
+    }
+
+    .col-span-8 {
+      grid-column: span 8;
+    }
+
+    .col-span-4 {
+      grid-column: span 4;
+    }
+
+    .col-span-3 {
+      grid-column: span 3;
+    }
+
+    .col-span-2 {
+      grid-column: span 2;
+    }
+
+
+    .form-section {
+      padding: 20px;
+    }
+
+    .form-section {
+      
+  background-color: #2C9A9A;
+
+      padding: 10px;
+      border-radius: 10px;
+      color: #fff;
+      position: relative;
+      z-index: 1;
+      max-width: 60%;
+      /* margin: auto; */
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.4);
+    }
+
+    label {
+      color: #fff;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 4px;
+      border-radius: 4px;
+      border: none;
+      margin-top: 5px;
+    }
+
+    .form-check-label {
+      color: #fff;
+    }
+
+    .test-scores-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .test-score-box {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 8px;
+      padding: 10px;
+      width: 160px;
+    }
+
+    .btn-submit {
+      padding: 10px 20px;
+      border: none;
+      background-color: #070000;
+      color: white;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .btn-cancel {
+      padding: 10px 20px;
+      margin-left: 10px;
+      border: none;
+      background-color: #ccc;
+      color: #333;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    @media (max-width: 768px) {
+      .test-score-box {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  
+
+
+<div class="container-fluid p-3" id="profile-eva">
+  <h2 id="evaluation-heading" style="text-align: center; width: 100%; margin: 20px 0; font-size: 30px; color: #333;">
+    Free University Short-listing Profile Evaluation
+  </h2>
+
+
+
+
+    <div class="form-section">
+      <form action="/Common/Profile_Evaluation mt-4" id="formprofile" method="post">
+        <div class="grid-12">
+          <div class="col-span-4">
+            <label for="Country">Select Country:</label>
+            <select class="form-control" id="Country" name="Country">
+          
+              <option value="">--Select Country--</option>
+                                                 <option value="1">NEW ZEALAND</option>
+                                                 <option value="2">USA</option>
+                                                 <option value="37">UK</option>
+                                                 <option value="40">CANADA</option>
+                                                 <option value="41">AUSTRALIA</option>
+                                                 <option value="42">FRANCE</option>
+                                                 <option value="43">IRELAND</option>
+                                                 <option value="44">OTHERS</option>
+                                                 <option value="45">SINGAPORE</option>
+                                                 <option value="46">GERMANY</option>
+                                                 <option value="47">SWITZERLAND</option>
+                                                 <option value="48">DUBAI</option>
+                                                 <option value="49">DENMARK</option>
+                                                 <option value="50">SPAIN</option>
+                                                 <option value="51">CYPRUS</option>
+                                                 <option value="52">EUROPEAN UNION</option>
+                                                 <option value="53">ITALY</option>
+                                                 <option value="54">MALAYSIA</option>
+                                                 <option value="55">HOLLAND</option>
+                                                 <option value="56">SRI LANKA</option>
+                                                 <option value="57">POLAND</option>
+                                                 <option value="1058">NETHERLANDS</option>
+                                                 <option value="1059">HONKONG</option>
+                                                 <option value="1060">SOUTH AFRICA</option>
+                                                
+                                                 <option value="1062">SWEDEN</option>
+                                                 
+              <option value="1063">FINLAND </option>
+            </select>
+          </div>
+
+          <div class="col-span-4">
+            <label for="ddlMajorPrograms">Select Program:</label>
+            <select class="form-control" id="ddlMajorPrograms" name="ddlMajorPrograms">
+              <option value="379">Social Sciences</option>
+            </select>
+          </div>
+
+          <div class="col-span-4">
+            <label for="Course">Select Specialization:</label>
+            <select id="Course" name="courseid" class="form-control">
+              <option value=""></option>
+            </select>
+          </div>
+        </div>
+        <!-- Undergraduate Score Section -->
+        <div class="grid-12">
+        
+          <!-- Left Column: Undergraduate Academics -->
+          <div class="col-span-6">
+            <label>Undergraduate Academics (out of 10 for CGPA):</label>
+            <div style="display: flex; align-items: center; gap: 25px; margin-bottom: 10px;">
+              <div class="form-check">
+                <input type="radio" class="form-check-input" id="cgpaType" name="scoreType" value="cgpa" checked>
+                <label class="form-check-label" for="cgpaType">CGPA/Credit based</label>
+              </div>
+              <div class="form-check">
+                <input type="radio" class="form-check-input" id="percentType" name="scoreType" value="percentage">
+                <label class="form-check-label" for="percentType">Percentage</label>
+              </div>
+            </div>
+            <input type="text" class="form-control" id="degree" name="ScoreMajor" placeholder="Do not include (%) with"
+              maxlength="5" required>
+          </div>
+
+          <!-- Right Column: Select Degree -->
+          <div class="col-span-3">
+            <label for="studyLevel" style="position: relative; top: 20px;">Select degree:</label>
+            <div style="height: 30px;"></div>
+            <select id="studyLevel" name="Visiting" class="form-control">
+                                <option value="">Select Study Level</option>
+                                <option value="1">Graduate</option>
+                                <option value="2">Doctorate (Ph.D.)</option>
+                                <option value="3">Masters</option>
+                                <option value="4">Under Graduate</option>
+                                <option value="5">Integrated Phd</option>
+                                <option value="6">Diploma</option>
+                                <option value="7">Post Graduate Diploma</option>
+                                <option value="8">Bachelors Degree</option>
+                            </select>
+            
+            <!-- <input type="text" id="studyLevel" class="form-control" placeholder="Select Study Level" maxlength="80"
+              required> -->
+          </div>
+          <div class="col-span-3">
+            <label for="NoOfBackLog" style="position: relative; top: 20px;">Number of Backlogs:</label>
+            <div style="height: 30px;"></div>
+            <input type="number" class="form-control" id="NoOfBackLog" name="NoOfBackLog" maxlength="2">
+          </div>
+        </div>
+
+        <!-- Test Scores Section: GMAT, IELTS, TOEFL, etc. inline -->
+        <!-- Test Scores Section: GMAT, IELTS, etc. (including Duolingo) -->
+        <div class="row" style="padding: 10px;">
+          <div class="col-md-12">
+            <label style="margin-bottom: 5px;">Select Score:</label>
+            <div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-end;">
+
+              <!-- GMAT -->
+              <div style="display: flex; flex-direction: column; align-items: center;">
+                <div class="form-check">
+                  <input type="checkbox" class="form-check-input" id="chkGmat" name="test" value="GMAT">
+                  <label class="form-check-label" for="chkGmat"><b>GMAT</b></label>
+                </div>
+                <input type="text" name="GMAT1" class="form-control" placeholder="e.g. 400" style="width: 80px;">
+                <small>out of 900</small>
+              </div>
+
+              <!-- IELTS -->
+              <div style="display: flex; flex-direction: column; align-items: center;">
+                <div class="form-check">
+                  <input type="checkbox" class="form-check-input" id="chkIelts" name="test" value="IELTS">
+                  <label class="form-check-label" for="chkIelts"><b>IELTS</b></label>
+                </div>
+                <input type="text" name="IELTS1" class="form-control" placeholder="e.g. 7.5" style="width: 80px;">
+                <small>out of 9</small>
+              </div>
+
+              <!-- TOEFL -->
+              <div style="display: flex; flex-direction: column; align-items: center;">
+                <div class="form-check">
+                  <input type="checkbox" class="form-check-input" id="chkToefl" name="test" value="TOEFL">
+                  <label class="form-check-label" for="chkToefl"><b>TOEFL</b></label>
+                </div>
+                <input type="text" name="TOEFL1" class="form-control" placeholder="e.g. 100" style="width: 80px;">
+                <small>out of 120</small>
+              </div>
+
+              <!-- PTE -->
+              <div style="display: flex; flex-direction: column; align-items: center;">
+                <div class="form-check">
+                  <input type="checkbox" class="form-check-input" id="chkPte" name="test" value="PTE">
+                  <label class="form-check-label" for="chkPte"><b>PTE</b></label>
+                </div>
+                <input type="text" name="PTE1" class="form-control" placeholder="e.g. 60" style="width: 80px;">
+                <small>out of 90</small>
+              </div>
+
+              <!-- GRE -->
+              <div style="display: flex; flex-direction: column; align-items: center;">
+                <div class="form-check">
+                  <input type="checkbox" class="form-check-input" id="chkGre" name="test" value="GRE">
+                  <label class="form-check-label" for="chkGre"><b>GRE</b></label>
+                </div>
+                <input type="text" name="GRE1" class="form-control" placeholder="e.g. 310" style="width: 80px;">
+                <small>out of 340</small>
+              </div>
+
+              <!-- SAT -->
+              <div style="display: flex; flex-direction: column; align-items: center;">
+                <div class="form-check">
+                  <input type="checkbox" class="form-check-input" id="chkSat" name="test" value="SAT">
+                  <label class="form-check-label" for="chkSat"><b>SAT</b></label>
+                </div>
+                <input type="text" name="SAT1" class="form-control" placeholder="e.g. 1200" style="width: 80px;">
+                <small>out of 1200</small>
+              </div>
+
+              <!-- ✅ Duolingo Added -->
+              <div style="display: flex; flex-direction: column; align-items: center;">
+                <div class="form-check">
+                  <input type="checkbox" class="form-check-input" id="chkDuolingo" name="test" value="Duolingo">
+                  <label class="form-check-label" for="chkDuolingo"><b>Duolingo</b></label>
+                </div>
+                <input type="text" name="Duolingo1" class="form-control" placeholder="e.g. 120" style="width: 80px;">
+                <small>out of 160</small>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Other Info -->
+        <div class="grid-12">
+          <div class="col-span-4">
+            <label for="tpp">Technical Papers Published:</label>
+            <select class="form-control" id="tpp" name="TechnicalPapers">
+              <option value="0">None</option>
+              <option value="1">Local</option>
+              <option value="2">National</option>
+              <option value="3">International</option>
+            </select>
+          </div>
+          <div class="col-span-4">
+            <label for="exprdf">Work Experience:</label>
+            <select class="form-control" id="exprdf" name="WorkExperience">
+              <option value="0-1">0-1</option>
+              <option value="1-2">1-2</option>
+              <option value="2-3">2-3</option>
+              <option value="4-5">4-5</option>
+              <option value="5-6">5-6</option>
+            </select>
+          </div>
+          <div class="col-span-4">
+            <label for="intakes">Intake:</label>
+            <select class="form-control" id="intakes" name="TermApplyTo">
+              <option value="Summer">Summer</option>
+              <option value="Autumn">Autumn</option>
+              <option value="Fall">Fall</option>
+              <option value="Spring">Spring</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Experience -->
+        <div class="grid-12">
+          <div class="col-span-6">
+            <label for="OtherCertifications">Other Certifications:</label>
+            <textarea type="text" class="form-control" id="OtherCertifications" name="OtherCertifications"></textarea>
+          </div>
+          <div class="col-span-6">
+            <label for="Comments">Your Comments:</label>
+            <textarea class="form-control" id="Comments" name="Comments"></textarea>
+          </div>
+        </div>
+
+        <!-- Buttons -->
+<div style="margin-top: 20px; text-align: center;">
+  <button type="submit" 
+          style="padding: 10px 20px; background-color: #070000; color: white; border: none; border-radius: 5px; font-size: 16px; font-weight: bold; cursor: pointer; margin: 10px;">
+    Shoot it
+  </button>
+
+  <button type="button" 
+          style="padding: 10px 20px; background-color: #ccc; color: #333; border: none; border-radius: 5px; font-size: 16px; font-weight: bold; cursor: pointer; margin: 10px;">
+    Cancel
+  </button>
+</div>
+
+        </div>
+      </form>
+    </div>
+  </div>
+
+
+  <section class="scholarship-section">
+  <div class="scholarship-container">
+    <!-- Left Text Block -->
+    <div class="scholarship-text">
+      <h2>Scholarships</h2>
+      <p>
+        We believe that financial constraints should never be a barrier to quality education.
+        Our international scholarship programs are designed to support talented and ambitious
+        students from around the world. Whether based on academic excellence, leadership potential,
+        or financial need, these scholarships help students pursue their studies abroad with confidence.
+        Explore our opportunities and take the first step toward a global education experience.
+      </p>
+      <a href="#" class="know-more-btn">Know More</a>
+      <a href="a.html" target="_self" class="Scholarship-Calculator aa">Scholarship Calculator</a>
+
+    </div>
+
+    <!-- Right Image -->
+    <div class="scholarship-image">
+      <img src="https://www.indiafilings.com/learn/wp-content/uploads/2018/04/eScholarship.jpg" alt="Scholarship">
+    </div>
+  </div>
+</section>
+
+
+</body>
+
+</html>

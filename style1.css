@@ -1,0 +1,169 @@
+/* Reset & base styles */
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+  background-color: #ffffff;
+}
+
+/* Profile Evaluation Section */
+#profile-eva {
+  background-image: url('https://img.freepik.com/free-photo/what-are-you-waiting-sign-up-now-confident-determined-happy-friendlylooking-attractive-woman-yellow-tshirt-pointing-upper-left-corner-advice-buy-black-friday-sale-smiling-pleased_176420-50940.jpg');
+  background-size: cover;
+  background-position: top center;
+  background-repeat: no-repeat;
+  padding: 40px 20px;
+  color: #000;
+}
+
+/* Heading */
+#evaluation-heading {
+  color: #2c3e50;
+  text-align: center;
+  font-size: 28px;
+  margin-bottom: 30px;
+}
+
+/* Grid system */
+.grid-12 {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.col-span-12 {
+  grid-column: span 12;
+}
+
+.col-span-6 {
+  grid-column: span 6;
+}
+
+.col-span-4 {
+  grid-column: span 4;
+}
+
+.col-span-8 {
+  grid-column: span 8;
+}
+
+.col-span-3 {
+  grid-column: span 3;
+}
+
+.col-span-2 {
+  grid-column: span 2;
+}
+
+/* Form Container */
+.form-section {
+  background-color: #2C9A9A;
+  padding: 30px;
+  border-radius: 10px;
+  color: #fff;
+  max-width: 1000px;
+  margin: 0 auto;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+}
+
+/* Labels */
+label {
+  display: block;
+  font-weight: bold;
+  color: #fff;
+  margin-bottom: 6px;
+}
+
+/* Form controls */
+.form-control {
+  width: 100%;
+  padding: 10px;
+  border-radius: 5px;
+  border: none;
+  margin-bottom: 10px;
+  font-size: 15px;
+}
+
+/* Radio buttons row */
+.radio-row {
+  display: flex;
+  gap: 20px;
+  margin-bottom: 10px;
+}
+
+/* Buttons */
+.form-buttons {
+  text-align: center;
+  margin-top: 20px;
+}
+
+.btn-submit {
+  padding: 12px 24px;
+  background-color: #070000;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-size: 16px;
+  cursor: pointer;
+  margin-right: 10px;
+  transition: background 0.3s;
+}
+
+.btn-cancel {
+  padding: 12px 24px;
+  background-color: #ccc;
+  color: #333;
+  border: none;
+  border-radius: 6px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.btn-submit:hover {
+  background-color: #000;
+}
+
+.btn-cancel:hover {
+  background-color: #bbb;
+}
+
+/* Responsive design */
+@media (max-width: 992px) {
+  .grid-12 {
+    grid-template-columns: repeat(6, 1fr);
+  }
+
+  .col-span-8 {
+    grid-column: span 6;
+  }
+
+  .col-span-4 {
+    grid-column: span 6;
+  }
+}
+
+@media (max-width: 768px) {
+  .grid-12 {
+    grid-template-columns: repeat(1, 1fr);
+  }
+
+  .col-span-12,
+  .col-span-6,
+  .col-span-4,
+  .col-span-8,
+  .col-span-3,
+  .col-span-2 {
+    grid-column: span 1;
+  }
+
+  .form-section {
+    padding: 20px;
+  }
+
+  #evaluation-heading {
+    font-size: 22px;
+  }
+}

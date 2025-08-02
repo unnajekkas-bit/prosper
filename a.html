@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+  
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profile Evaluation</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+    }
+ 
+ #profile-eva {
+  background-image: url('/back5.png');   /* Make sure the path is correct */
+  background-repeat: no-repeat;
+  background-position: center right;    /* Image aligned to the right */
+  background-size: contain;              /* Image scales within available space */
+  background-color: #ffffff;
+/* visibility:hidden; */
+  display: flex;
+  justify-content: flex-start;           /* Align form to the left */
+  align-items: center;
+  flex-wrap: wrap;
+  padding: 60px 40px;
+  min-height: 300%;
+   background-position: right 0 top 90px;
+  box-sizing: border-box;
+  position: relative;
+}
+    #evaluation-heading {
+      color: #333;
+      text-align: center;
+      padding: 10px;
+      position: relative;
+      font-size: 30px;
+      margin-right: 46%;
+    }
+
+    .grid-12 {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .col-span-12 {
+      grid-column: span 12;
+    }
+
+    .col-span-6 {
+      grid-column: span 6;
+    }
+
+    .col-span-8 {
+      grid-column: span 8;
+    }
+
+    .col-span-4 {
+      grid-column: span 4;
+    }
+
+    .col-span-3 {
+      grid-column: span 3;
+    }
+
+    .col-span-2 {
+      grid-column: span 2;
+    }
+
+
+    .form-section {
+      padding: 20px;
+    }
+
+    .form-section {
+      
+  background-color: #2C9A9A;
+
+      padding: 10px;
+      border-radius: 10px;
+      color: #fff;
+      position: relative;
+      z-index: 1;
+      max-width: 60%;
+      /* margin: auto; */
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.4);
+    }
+
+    label {
+      color: #fff;
+    }
+    .form-control {
+      width: 100%;
+      padding: 4px;
+      border-radius: 4px;
+      border: none;
+      margin-top: 5px;
+    }
+    .form-check-label {
+      color: #fff;
+    }
+    .test-scores-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+    .test-score-box {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 8px;
+      padding: 10px;
+      width: 160px;
+    }
+    .btn-submit {
+      padding: 10px 20px;
+      border: none;
+      background-color: #070000;
+      color: white;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .btn-cancel {
+      padding: 10px 20px;
+      margin-left: 10px;
+      border: none;
+      background-color: #ccc;
+      color: #333;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    @media (max-width: 768px) {
+      .test-score-box {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="container-fluid p-3" id="profile-eva">
+  <h2 id="evaluation-heading" style="text-align: center; width: 100%; margin: 20px 0; font-size: 30px; color: #333;">
+    Scholarship Application: Tell Us About Your Eligibility
+  </h2>
+    <div class="form-section">
+      <form action="/Common/Profile_Evaluation mt-4" id="formprofile" method="post">
+        <div class="grid-12">
+          <div class="col-span-4">
+            <label for="Country">Select Country:</label>
+            <select class="form-control" id="Country" name="Country">
+          
+              <option value="">--Select Country--</option>
+                                                 <option value="1">NEW ZEALAND</option>
+                                                 <option value="2">USA</option>
+                                                 <option value="37">UK</option>
+                                                 <option value="40">CANADA</option>
+                                                 <option value="41">AUSTRALIA</option>
+                                                 <option value="42">FRANCE</option>
+                                                 <option value="43">IRELAND</option>
+                                                 <option value="44">OTHERS</option>
+                                                 <option value="45">SINGAPORE</option>
+                                                 <option value="46">GERMANY</option>
+                                                 <option value="47">SWITZERLAND</option>
+                                                 <option value="48">DUBAI</option>
+                                                 <option value="49">DENMARK</option>
+                                                 <option value="50">SPAIN</option>
+                                                 <option value="51">CYPRUS</option>
+                                                 <option value="52">EUROPEAN UNION</option>
+                                                 <option value="53">ITALY</option>
+                                                 <option value="54">MALAYSIA</option>
+                                                 <option value="55">HOLLAND</option>
+                                                 <option value="56">SRI LANKA</option>
+                                                 <option value="57">POLAND</option>
+                                                 <option value="1058">NETHERLANDS</option>
+                                                 <option value="1059">HONKONG</option>
+                                                 <option value="1060">SOUTH AFRICA</option>
+                                                
+                                                 <option value="1062">SWEDEN</option>
+                                                 
+              <option value="1063">FINLAND </option>
+            </select>
+          </div>
+
+          <div class="col-span-4">
+            <label for="ddlMajorPrograms">Select Program:</label>
+            <select class="form-control" id="ddlMajorPrograms" name="ddlMajorPrograms">
+              <option value="379">Social Sciences</option>
+            </select>
+          </div>
+
+          <div class="col-span-4">
+            <label for="Course">Select Specialization:</label>
+            <select id="Course" name="courseid" class="form-control">
+              <option value=""></option>
+            </select>
+          </div>
+        </div>
+        <!-- Undergraduate Score Section -->
+        <div class="grid-12">
+        
+          <!-- Left Column: Undergraduate Academics -->
+          <div class="col-span-6">
+            <label>Undergraduate Academics (out of 10 for CGPA):</label>
+            <div style="display: flex; align-items: center; gap: 25px; margin-bottom: 10px;">
+              <div class="form-check">
+                <input type="radio" class="form-check-input" id="cgpaType" name="scoreType" value="cgpa" checked>
+                <label class="form-check-label" for="cgpaType">CGPA/Credit based</label>
+              </div>
+              <div class="form-check">
+                <input type="radio" class="form-check-input" id="percentType" name="scoreType" value="percentage">
+                <label class="form-check-label" for="percentType">Percentage</label>
+              </div>
+            </div>
+            <input type="text" class="form-control" id="degree" name="ScoreMajor" placeholder="Do not include (%) with"
+              maxlength="5" required>
+          </div>
+
+          <!-- Right Column: Select Degree -->
+          <div class="col-span-3">
+            <label for="studyLevel" style="position: relative; top: 20px;">Select degree:</label>
+            <div style="height: 30px;"></div>
+            <select id="studyLevel" name="Visiting" class="form-control">
+                                <option value="">Select Study Level</option>
+                                <option value="1">Graduate</option>
+                                <option value="2">Doctorate (Ph.D.)</option>
+                                <option value="3">Masters</option>
+                                <option value="4">Under Graduate</option>
+                                <option value="5">Integrated Phd</option>
+                                <option value="6">Diploma</option>
+                                <option value="7">Post Graduate Diploma</option>
+                                <option value="8">Bachelors Degree</option>
+                            </select>
+            
+            <!-- <input type="text" id="studyLevel" class="form-control" placeholder="Select Study Level" maxlength="80"
+              required> -->
+          </div>
+          <div class="col-span-3">
+            <label for="NoOfBackLog" style="position: relative; top: 20px;">Number of Backlogs:</label>
+            <div style="height: 30px;"></div>
+            <input type="number" class="form-control" id="NoOfBackLog" name="NoOfBackLog" maxlength="2">
+          </div>
+        </div>
+
+        <!-- Test Scores Section: GMAT, IELTS, TOEFL, etc. inline -->
+        <!-- Test Scores Section: GMAT, IELTS, etc. (including Duolingo) -->
+        <div class="row" style="padding: 10px;">
+          <div class="col-md-12">
+            <label style="margin-bottom: 5px;">Select Score:</label>
+            <div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-end;">
+
+              <!-- GMAT -->
+              <div style="display: flex; flex-direction: column; align-items: center;">
+                <div class="form-check">
+                  <input type="checkbox" class="form-check-input" id="chkGmat" name="test" value="GMAT">
+                  <label class="form-check-label" for="chkGmat"><b>GMAT</b></label>
+                </div>
+                <input type="text" name="GMAT1" class="form-control" placeholder="e.g. 400" style="width: 80px;">
+                <small>out of 900</small>
+              </div>
+
+              <!-- IELTS -->
+              <div style="display: flex; flex-direction: column; align-items: center;">
+                <div class="form-check">
+                  <input type="checkbox" class="form-check-input" id="chkIelts" name="test" value="IELTS">
+                  <label class="form-check-label" for="chkIelts"><b>IELTS</b></label>
+                </div>
+                <input type="text" name="IELTS1" class="form-control" placeholder="e.g. 7.5" style="width: 80px;">
+                <small>out of 9</small>
+              </div>
+
+              <!-- TOEFL -->
+              <div style="display: flex; flex-direction: column; align-items: center;">
+                <div class="form-check">
+                  <input type="checkbox" class="form-check-input" id="chkToefl" name="test" value="TOEFL">
+                  <label class="form-check-label" for="chkToefl"><b>TOEFL</b></label>
+                </div>
+                <input type="text" name="TOEFL1" class="form-control" placeholder="e.g. 100" style="width: 80px;">
+                <small>out of 120</small>
+              </div>
+
+              <!-- PTE -->
+              <div style="display: flex; flex-direction: column; align-items: center;">
+                <div class="form-check">
+                  <input type="checkbox" class="form-check-input" id="chkPte" name="test" value="PTE">
+                  <label class="form-check-label" for="chkPte"><b>PTE</b></label>
+                </div>
+                <input type="text" name="PTE1" class="form-control" placeholder="e.g. 60" style="width: 80px;">
+                <small>out of 90</small>
+              </div>
+
+              <!-- GRE -->
+              <div style="display: flex; flex-direction: column; align-items: center;">
+                <div class="form-check">
+                  <input type="checkbox" class="form-check-input" id="chkGre" name="test" value="GRE">
+                  <label class="form-check-label" for="chkGre"><b>GRE</b></label>
+                </div>
+                <input type="text" name="GRE1" class="form-control" placeholder="e.g. 310" style="width: 80px;">
+                <small>out of 340</small>
+              </div>
+
+              <!-- SAT -->
+              <div style="display: flex; flex-direction: column; align-items: center;">
+                <div class="form-check">
+                  <input type="checkbox" class="form-check-input" id="chkSat" name="test" value="SAT">
+                  <label class="form-check-label" for="chkSat"><b>SAT</b></label>
+                </div>
+                <input type="text" name="SAT1" class="form-control" placeholder="e.g. 1200" style="width: 80px;">
+                <small>out of 1200</small>
+              </div>
+
+              <!-- ✅ Duolingo Added -->
+              <div style="display: flex; flex-direction: column; align-items: center;">
+                <div class="form-check">
+                  <input type="checkbox" class="form-check-input" id="chkDuolingo" name="test" value="Duolingo">
+                  <label class="form-check-label" for="chkDuolingo"><b>Duolingo</b></label>
+                </div>
+                <input type="text" name="Duolingo1" class="form-control" placeholder="e.g. 120" style="width: 80px;">
+                <small>out of 160</small>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Other Info -->
+        <div class="grid-12">
+          <div class="col-span-4">
+            <label for="tpp">Technical Papers Published:</label>
+            <select class="form-control" id="tpp" name="TechnicalPapers">
+              <option value="0">None</option>
+              <option value="1">Local</option>
+              <option value="2">National</option>
+              <option value="3">International</option>
+            </select>
+          </div>
+          <div class="col-span-4">
+            <label for="exprdf">Work Experience:</label>
+            <select class="form-control" id="exprdf" name="WorkExperience">
+              <option value="0-1">0-1</option>
+              <option value="1-2">1-2</option>
+              <option value="2-3">2-3</option>
+              <option value="4-5">4-5</option>
+              <option value="5-6">5-6</option>
+            </select>
+          </div>
+          <div class="col-span-4">
+            <label for="intakes">Intake:</label>
+            <select class="form-control" id="intakes" name="TermApplyTo">
+              <option value="Summer">Summer</option>
+              <option value="Autumn">Autumn</option>
+              <option value="Fall">Fall</option>
+              <option value="Spring">Spring</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Experience -->
+        <div class="grid-12">
+          <div class="col-span-6">
+            <label for="OtherCertifications">Other Certifications:</label>
+            <textarea type="text" class="form-control" id="OtherCertifications" name="OtherCertifications"></textarea>
+          </div>
+          <div class="col-span-6">
+            <label for="Comments">Your Comments:</label>
+            <textarea class="form-control" id="Comments" name="Comments"></textarea>
+          </div>
+        </div>
+
+        <!-- Buttons -->
+<div style="margin-top: 20px; text-align: center;">
+  <button type="submit" 
+          style="padding: 10px 20px; background-color: #070000; color: white; border: none; border-radius: 5px; font-size: 16px; font-weight: bold; cursor: pointer; margin: 10px;">
+    Shoot it
+  </button>
+
+  <button type="button" 
+          style="padding: 10px 20px; background-color: #ccc; color: #333; border: none; border-radius: 5px; font-size: 16px; font-weight: bold; cursor: pointer; margin: 10px;">
+    Cancel
+  </button>
+</div>
+
+        </div>
+      </form>
+    </div>
+  </div>
